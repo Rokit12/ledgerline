@@ -1,0 +1,65 @@
+{
+ "app": "ledgerline",
+ "scenes": [
+  {
+   "do": "card",
+   "title": "Ledgerline",
+   "lines": [
+    "Theme 5 · Financial planning",
+    "Good advice depends on knowing your whole story, and remembering it."
+   ],
+   "say": "Ledgerline. A planning agent that remembers a household over many sessions. This recording runs on the local Meko stand-in, so it is fast and repeatable. The closing card shows the numbers from the live run on hosted Meko with Claude."
+  },
+  {
+   "do": "step",
+   "step": "rules",
+   "say": "Planning rules load into a Meko knowledge base."
+  },
+  {
+   "do": "step",
+   "step": "session1",
+   "say": "Session one, the first meeting. Bank statements are imported from O F X and categorised, and the household's goals are saved."
+  },
+  {
+   "do": "step",
+   "step": "session2",
+   "say": "Session two, a check in. The planner recalls the earlier conversation instead of asking again."
+  },
+  {
+   "do": "step",
+   "step": "session3",
+   "say": "Session three, a life event. A baby is on the way, and the plan changes."
+  },
+  {
+   "do": "step",
+   "step": "session4",
+   "say": "Session four, a new job. The planner remembers everything said in sessions one to three."
+  },
+  {
+   "do": "step",
+   "step": "whatif",
+   "say": "What-if scenarios each run on their own fork of the ledger, so the household's real numbers never change. On Meko Postgres a fork is a zero-copy branch. On hosted Meko, creating one took two seconds."
+  },
+  {
+   "do": "step",
+   "step": "baseline",
+   "say": "Without memory, the planner forgets, and asks the same questions every time."
+  },
+  {
+   "do": "item",
+   "match": "s4",
+   "say": "Here is session four, with the recalled context and the plain language summary."
+  },
+  {
+   "do": "card",
+   "title": "Live run · hosted Meko + Claude Sonnet 5.5",
+   "lines": [
+    "Transactions categorised: 100%",
+    "Summaries checked against the plan: 73 of 73",
+    "Earlier conversations recalled in each session",
+    "Meko Postgres branch per what-if: fork in 2 s (hosted)"
+   ],
+   "say": "Live, every transaction was categorised, every dollar amount in the summaries matched the plan, and each session recalled the ones before it."
+  }
+ ]
+}

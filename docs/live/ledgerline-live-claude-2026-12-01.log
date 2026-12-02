@@ -1,0 +1,29 @@
+# ledgerline live run: hosted Meko (Standard tier) + claude-sonnet-5-5, started 2026-12-01T00:53:05Z
+rules {'added_docs': 0, 'already_present': 2}
+session1 {'asked': 0, 'recalled': 0, 'recommendations': 6}
+session2 {'asked': 0, 'recalled': 15, 'recommendations': 6}
+session3 {'asked': 0, 'recalled': 15, 'recommendations': 7}
+session4 {'asked': 0, 'recalled': 17, 'recommendations': 6}
+baseline ok
+Facts recalled from memory {'Session 1': 0, 'Session 2': 15, 'Session 3': 15, 'Session 4': 17}
+Questions re-asked (with Meko) {'Session 1': 0, 'Session 2': 0, 'Session 3': 0, 'Session 4': 0}
+Questions re-asked (no memory) {'Session 1': 0, 'Session 2': 9, 'Session 3': 9, 'Session 4': 7}
+Recommendations {'Session 1': 6, 'Session 2': 6, 'Session 3': 7, 'Session 4': 6}
+Recs with traced sources {'Session 1': 1.0, 'Session 2': 1.0, 'Session 3': 1.0, 'Session 4': 1.0}
+Plan changes {'Session 1': 0, 'Session 2': 5, 'Session 3': 7, 'Session 4': 7}
+Summary dollar amounts that match the plan {'Session 1': '20/20', 'Session 2': '20/20', 'Session 3': '15/15', 'Session 4': '18/18'}
+Lifestyle over budget ($/mo, from statement) {'Session 1': 550, 'Session 2': 240, 'Session 3': 115, 'Session 4': 0}
+Earlier conversation moments recalled {'Session 1': 0, 'Session 2': 2, 'Session 3': 4, 'Session 4': 5}
+Synthetic household; for demonstration only, not financial advice. 'No memory' runs the same agents with no Meko memory: they must ask the household again every session. 
+
+Session 3 plan:
+ - budget Monthly surplus after essentials, lifestyle (actual, from the 2027-03 statement), childcare and debt minimums: $874.
+ - budget 2027-03 statement: lifestyle $2,155 vs $2,100 budgeted; over on dining ($520 vs $450), subscriptions ($165 vs $120). Back on budget would free $115/month.
+ - goals Raise Sam's 401(k) to 4% to capture the full match (+$290/month free money).
+ - savings Emergency fund target 6 months = $34,200; you have $11,300. Add $350/month.
+ - debt Avalanche: put $262/month extra on the card debt (22.0% APR, $1,200); paid off in 5 months with $58 interest; saves $614 in interest against minimum payments only.
+ - goals House: $60,000 by 2031-01 needs $1,333/month; $262 is available after the safety items above, which moves the date to about 2046-05. Keeping 2031-01 would mean trimming lifestyle spending by $1,071/month, or revisiting once the card is paid off and the emergency fund is full.
+ - goals New child: add the baby to health insurance, get term life cover of about 10× income for each parent, update beneficiaries; childcare budgeted from November.
+changes: ['surplus: $2,088 → $874/month', 'budget variance: $240 → $115/month', 'emergency fund target 3 → 6 months', 'emergency fund: $833 → $350/month', 'avalanche debt card: $627 → $262/month', 'house monthly: $627 → $262/month', 'new: New child: add the baby to health insurance, get term life cover of about 10× income for e']
+llm: claude-sonnet-5-5 · 8 model calls · 0 fallbacks
+# exit 0 after 156s

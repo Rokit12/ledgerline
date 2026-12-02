@@ -1,0 +1,67 @@
+# Meko AMP control-plane probe, hosted Meko Standard tier, 2026-12-01/02 UTC (password redacted)
+## amp_core_budget 0.1s
+{"tier": "standard", "next_tier": "pro", "used_cores": 0, "max_cores": 2, "at_limit": false}
+
+## amp_cluster_list 0.1s
+[]
+
+[]
+## amp_cluster_create 24.3s
+{"id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "ledgerline-amp-probe", "storage_pool_id": "0ce3fda2-7412-4346-80d8-5820c52d2de1", "default_branch": {"branch_id": "f9df35ef-73e7-4fdc-8f0b-ea3fe444fd03", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "main", "pg_version": 18, "is_default": true, "created_at": "2026-12-02T01:03:56.894299Z", "password_required": false}, "created_at": "2026-12-02T01:03:56.894299Z", "password_required": false, "cloud_admin_password": "<redacted>", "password_notice": "Shown once. The control plane stores only the SCRAM verifier and cannot return this again \u2014 save it now. It is the cloud_admin password in the cluster's connection string."}
+
+## amp_cluster_get 0.1s
+{"id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "ledgerline-amp-probe", "storage_pool_id": "0ce3fda2-7412-4346-80d8-5820c52d2de1", "default_branch": {"branch_id": "f9df35ef-73e7-4fdc-8f0b-ea3fe444fd03", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "main", "pg_version": 18, "is_default": true, "created_at": "2026-12-02T01:03:56.894299Z", "password_required": false}, "created_at": "2026-12-02T01:03:56.894299Z", "password_required": false}
+
+## (amp_cluster_get repeated; clusters report no status field, so readiness is read from the endpoint list)
+## amp_compute_list 0.1s
+[{"id": "70f11977-69df-421e-9d82-b9bfd1030c82", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "branch_id": "f9df35ef-73e7-4fdc-8f0b-ea3fe444fd03", "role": "read_write", "address": "yb-ep-70f11977-69df-421e-9d82-b9bfd1030c82.amp-mekoprod.svc.cluster.local:55433", "tailnet_address": "amp-mekoprod-yb-ep-70f11977-69df-421e-9d82-b9bfd1030c82.tail5955.ts.net:55433", "login_user": "admin", "resources": {"cpu": "250m", "memory": "2Gi"}, "created_at": "2026-12-02T01:03:57.022832Z"}]
+
+## amp_compute_get 0.1s
+{"id": "70f11977-69df-421e-9d82-b9bfd1030c82", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "branch_id": "f9df35ef-73e7-4fdc-8f0b-ea3fe444fd03", "role": "read_write", "address": "yb-ep-70f11977-69df-421e-9d82-b9bfd1030c82.amp-mekoprod.svc.cluster.local:55433", "tailnet_address": "amp-mekoprod-yb-ep-70f11977-69df-421e-9d82-b9bfd1030c82.tail5955.ts.net:55433", "login_user": "admin", "resources": {"cpu": "250m", "memory": "2Gi"}, "created_at": "2026-12-02T01:03:57.022832Z"}
+
+## amp_core_budget 0.1s
+{"ERROR": "amp_core_budget failed: {'error': 'tool_error', 'detail': \"1 validation error for call[amp_core_budget]\\ncluster_id\\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='cd300f87-5523-47fe-839f-5ce4b250bdaa', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/unexpected_keyword_argument\"}"}
+
+## amp_branch_create 2.2s
+{"branch_id": "a93aff6c-8b81-4c42-8b52-5fbf1919c15f", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "whatif-job-loss", "pg_version": 18, "is_default": false, "fork_lsn": "0/15C73A8", "created_at": "2026-12-02T01:14:10.945553Z", "password_required": false}
+
+## amp_compute_create 16.3s
+{"id": "11e24a5d-f187-4a60-a60c-f71b8f67389c", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "branch_id": "a93aff6c-8b81-4c42-8b52-5fbf1919c15f", "role": "read_write", "address": "yb-ep-11e24a5d-f187-4a60-a60c-f71b8f67389c.amp-mekoprod.svc.cluster.local:55433", "tailnet_address": "amp-mekoprod-yb-ep-11e24a5d-f187-4a60-a60c-f71b8f67389c.tail5955.ts.net:55433", "login_user": "admin", "resources": {"cpu": "250m", "memory": "2Gi"}, "created_at": "2026-12-02T01:14:13.041182Z", "password_notice": "This endpoint reuses the parent/root branch's cloud_admin password; no new password was set. Connect with the cluster's original cloud_admin password."}
+
+## amp_branch_create 2.2s
+{"branch_id": "1b3d8cbd-5c18-4b1d-8d0b-932c33bc8103", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "whatif-extra-payment", "pg_version": 18, "is_default": false, "fork_lsn": "0/15C73A8", "created_at": "2026-12-02T01:14:29.114929Z", "password_required": false}
+
+## amp_compute_create 16.4s
+{"id": "b830efa6-4e9a-455f-a68f-21b3f5877d4e", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "branch_id": "1b3d8cbd-5c18-4b1d-8d0b-932c33bc8103", "role": "read_write", "address": "yb-ep-b830efa6-4e9a-455f-a68f-21b3f5877d4e.amp-mekoprod.svc.cluster.local:55433", "tailnet_address": "amp-mekoprod-yb-ep-b830efa6-4e9a-455f-a68f-21b3f5877d4e.tail5955.ts.net:55433", "login_user": "admin", "resources": {"cpu": "250m", "memory": "2Gi"}, "created_at": "2026-12-02T01:14:31.151692Z", "password_notice": "This endpoint reuses the parent/root branch's cloud_admin password; no new password was set. Connect with the cluster's original cloud_admin password."}
+
+## amp_branch_list 0.1s
+[{"branch_id": "f9df35ef-73e7-4fdc-8f0b-ea3fe444fd03", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "main", "pg_version": 18, "is_default": true, "created_at": "2026-12-02T01:03:56.894299Z", "password_required": false}, {"branch_id": "a93aff6c-8b81-4c42-8b52-5fbf1919c15f", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "whatif-job-loss", "pg_version": 18, "is_default": false, "fork_lsn": "0/15C73A8", "created_at": "2026-12-02T01:14:10.945553Z", "password_required": false}, {"branch_id": "1b3d8cbd-5c18-4b1d-8d0b-932c33bc8103", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "whatif-extra-payment", "pg_version": 18, "is_default": false, "fork_lsn": "0/15C73A8", "created_at": "2026-12-02T01:14:29.114929Z", "password_required": false}]
+
+## amp_core_budget 0.1s
+{"ERROR": "amp_core_budget failed: {'error': 'tool_error', 'detail': \"1 validation error for call[amp_core_budget]\\ncluster_id\\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='cd300f87-5523-47fe-839f-5ce4b250bdaa', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/unexpected_keyword_argument\"}"}
+
+## amp_compute_get 0.1s
+{"id": "11e24a5d-f187-4a60-a60c-f71b8f67389c", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "branch_id": "a93aff6c-8b81-4c42-8b52-5fbf1919c15f", "role": "read_write", "address": "yb-ep-11e24a5d-f187-4a60-a60c-f71b8f67389c.amp-mekoprod.svc.cluster.local:55433", "tailnet_address": "amp-mekoprod-yb-ep-11e24a5d-f187-4a60-a60c-f71b8f67389c.tail5955.ts.net:55433", "login_user": "admin", "resources": {"cpu": "250m", "memory": "2Gi"}, "created_at": "2026-12-02T01:14:13.041182Z"}
+
+## amp_compute_get 0.1s
+{"id": "b830efa6-4e9a-455f-a68f-21b3f5877d4e", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "branch_id": "1b3d8cbd-5c18-4b1d-8d0b-932c33bc8103", "role": "read_write", "address": "yb-ep-b830efa6-4e9a-455f-a68f-21b3f5877d4e.amp-mekoprod.svc.cluster.local:55433", "tailnet_address": "amp-mekoprod-yb-ep-b830efa6-4e9a-455f-a68f-21b3f5877d4e.tail5955.ts.net:55433", "login_user": "admin", "resources": {"cpu": "250m", "memory": "2Gi"}, "created_at": "2026-12-02T01:14:31.151692Z"}
+
+## amp_compute_delete 6.2s
+{"deleted": true, "id": "11e24a5d-f187-4a60-a60c-f71b8f67389c"}
+
+## amp_branch_delete 2.1s
+{"deleted": true, "id": "a93aff6c-8b81-4c42-8b52-5fbf1919c15f"}
+
+## amp_compute_delete 6.2s
+{"deleted": true, "id": "b830efa6-4e9a-455f-a68f-21b3f5877d4e"}
+
+## amp_branch_delete 2.2s
+{"deleted": true, "id": "1b3d8cbd-5c18-4b1d-8d0b-932c33bc8103"}
+
+cleanup 16.6s
+## amp_branch_list 0.1s
+[{"branch_id": "f9df35ef-73e7-4fdc-8f0b-ea3fe444fd03", "cluster_id": "cd300f87-5523-47fe-839f-5ce4b250bdaa", "name": "main", "pg_version": 18, "is_default": true, "created_at": "2026-12-02T01:03:56.894299Z", "password_required": false}]
+
+## amp_core_budget 0.1s
+{"ERROR": "amp_core_budget failed: {'error': 'tool_error', 'detail': \"1 validation error for call[amp_core_budget]\\ncluster_id\\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='cd300f87-5523-47fe-839f-5ce4b250bdaa', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/unexpected_keyword_argument\"}"}
+

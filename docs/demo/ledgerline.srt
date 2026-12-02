@@ -1,0 +1,91 @@
+1
+00:00:01,293 --> 00:00:01,626
+Ledgerline.
+
+2
+00:00:01,626 --> 00:00:04,962
+A planning agent that remembers a household over many sessions.
+
+3
+00:00:04,962 --> 00:00:09,631
+This recording runs on the local Meko stand-in, so it is fast and repeatable.
+
+4
+00:00:09,631 --> 00:00:12,300
+The closing card shows the numbers from the
+
+5
+00:00:12,300 --> 00:00:14,635
+live run on hosted Meko with Claude.
+
+6
+00:00:15,336 --> 00:00:17,976
+Planning rules load into a Meko knowledge base.
+
+7
+00:00:18,680 --> 00:00:20,412
+Session one, the first meeting.
+
+8
+00:00:20,412 --> 00:00:23,183
+Bank statements are imported from O F X
+
+9
+00:00:23,183 --> 00:00:25,954
+and categorised, and the household's goals are saved.
+
+10
+00:00:26,659 --> 00:00:28,433
+Session two, a check in.
+
+11
+00:00:28,433 --> 00:00:31,981
+The planner recalls the earlier conversation instead of asking again.
+
+12
+00:00:32,683 --> 00:00:34,276
+Session three, a life event.
+
+13
+00:00:34,276 --> 00:00:37,461
+A baby is on the way, and the plan changes.
+
+14
+00:00:38,163 --> 00:00:39,884
+Session four, a new job.
+
+15
+00:00:39,884 --> 00:00:43,325
+The planner remembers everything said in sessions one to three.
+
+16
+00:00:44,028 --> 00:00:47,000
+What-if scenarios each run on their own fork of
+
+17
+00:00:47,000 --> 00:00:49,971
+the ledger, so the household's real numbers never change.
+
+18
+00:00:49,971 --> 00:00:52,943
+On Meko Postgres a fork is a zero-copy branch.
+
+19
+00:00:52,943 --> 00:00:55,584
+On hosted Meko, creating one took two seconds.
+
+20
+00:00:56,285 --> 00:01:00,493
+Without memory, the planner forgets, and asks the same questions every time.
+
+21
+00:01:01,193 --> 00:01:05,433
+Here is session four, with the recalled context and the plain language summary.
+
+22
+00:01:06,135 --> 00:01:09,903
+Live, every transaction was categorised, every dollar amount in the summaries
+
+23
+00:01:09,903 --> 00:01:13,671
+matched the plan, and each session recalled the ones before it.
