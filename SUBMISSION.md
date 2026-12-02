@@ -2,7 +2,7 @@
 
 **Theme:** Theme 5 · Financial planning
 **One line:** A planner that remembers a household's whole story across sessions, with what-ifs that never touch the real ledger.
-**Repository:** https://github.com/<your-account>/ledgerline
+**Repository:** https://github.com/Rokit12/ledgerline
 **Demo video:** [docs/demo/ledgerline.mp4](docs/demo/ledgerline.mp4)
 
 ## Problem
