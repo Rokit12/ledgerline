@@ -2,6 +2,23 @@
 
 **Theme 5 · Financial planning.** A synthetic household meets the planner four times over six months. Budget, debt, savings and goals agents share one picture kept in Meko memory (`ledgerline-household`). The knowledge base holds the planning rules, the household budget and a synthetic bank statement the household shares at each session. Every session is also stored as a Meko conversation (`ledgerline-conversations`) in the household's own words. Each session's plan is an artifact. *For education and demonstration only. Not financial advice. Synthetic data only.*
 
+## Contents
+
+1. [Overview](#overview)
+2. [Results](#results-offline-local-meko-stand-in)
+3. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
+4. [Demo video](#demo-video)
+5. [Run](#run)
+6. [Setup](#setup)
+7. [Bank files and loan maths](#bank-files-and-loan-maths)
+8. [How it's built](#how-its-built)
+9. [Models](#models)
+10. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
+11. [Meko plan limits](#meko-plan-limits)
+12. [Notes](#notes)
+
+## Overview
+
 ![Ledgerline](docs/screenshots/ledgerline.png)
 
 | Session | What happens |
@@ -34,10 +51,13 @@ Offline, the AMP database and branches come from the local stand-in, which uses 
 
 Every recommendation lists the memory ids and the planning rule behind it; the plan diff is in each session's trace and artifact.
 
-## Run
-```bash
-uvicorn ledgerline.server:app --port 8005     # or: python -m ledgerline.headless
-```
+## Live with Claude on hosted Meko
+
+Nov 29, 2026: hosted Meko (Standard tier) plus `claude-sonnet-5-5`, every model call real (0 fallbacks), [log](docs/live/ledgerline-live-claude-2026-11-29.log).
+
+Same plan results (questions re-asked 0 against 9 without memory, every recommendation sourced, overspend $550 → $0). The model wrote each session's plain-language summary, and **every dollar amount in them matched the plan (73/73)**. Session 2 now recalls session 1's conversation (2 moments; 0 before the app waited for hosted Meko to finish storing it).
+
+**Dec 1 rerun with OFX and numpy-financial** ([log](docs/live/ledgerline-live-claude-2026-12-01.log)): every OFX statement parsed and categorised (24 transactions each, 0 uncategorised), ledger totals matched the statement header, and the debt agent's payoff maths came through in the plan ("$6,800 card at 22% paid off in 11 months with $768 interest; saves $3,037 in interest against minimum payments only"). Summary dollar amounts matched the plan 73/73; earlier conversations recalled in sessions 2–4 (2, 4, 5 moments).
 
 ## Demo video
 [docs/demo/ledgerline.mp4](docs/demo/ledgerline.mp4): narrated, captioned walk-through of every step (captions also in [ledgerline.srt](docs/demo/ledgerline.srt)). It is recorded from the dashboard on the local Meko stand-in, so anyone can regenerate it, and ends on the numbers from the live run on hosted Meko with Claude.
@@ -49,6 +69,10 @@ Narration is in `docs/demo/narration.json`. The voice is Piper (`pip install pip
 Shot list for a longer hand-recorded version:
 Session 1 (memory panel fills) → session 2 (zero questions; "recalled 15") → session 3 (open "emergency fund" recommendation: sources + rule; changes list) → session 4 what-if (recalled conversation) → "What-if scenarios" (job loss runway) → baseline row "questions re-asked".
 
+## Run
+```bash
+uvicorn ledgerline.server:app --port 8005     # or: python -m ledgerline.headless
+```
 
 ## Setup
 
@@ -69,20 +93,6 @@ Open the dashboard, press the numbered steps left to right, then click any item.
 
 **Debt payoff uses real loan maths** ([numpy-financial](https://numpy.org/numpy-financial/) `nper`, monthly compounding at the debt's APR). It replaces a balance ÷ payment estimate that ignored interest. For the $4,800 card at 22.9%, the plan now says "paid off in 10 months with $506 interest; saves $2,395 in interest against minimum payments only" (the old estimate said 9 months and gave no interest figure).
 
-## Live with Claude on hosted Meko
-
-Nov 29, 2026: hosted Meko (Standard tier) plus `claude-sonnet-5-5`, every model call real (0 fallbacks), [log](docs/live/ledgerline-live-claude-2026-11-29.log).
-
-Same plan results (questions re-asked 0 against 9 without memory, every recommendation sourced, overspend $550 → $0). The model wrote each session's plain-language summary, and **every dollar amount in them matched the plan (73/73)**. Session 2 now recalls session 1's conversation (2 moments; 0 before the app waited for hosted Meko to finish storing it).
-
-**Dec 1 rerun with OFX and numpy-financial** ([log](docs/live/ledgerline-live-claude-2026-12-01.log)): every OFX statement parsed and categorised (24 transactions each, 0 uncategorised), ledger totals matched the statement header, and the debt agent's payoff maths came through in the plan ("$6,800 card at 22% paid off in 11 months with $768 interest; saves $3,037 in interest against minimum payments only"). Summary dollar amounts matched the plan 73/73; earlier conversations recalled in sessions 2–4 (2, 4, 5 moments).
-
-## Models
-
-With `ANTHROPIC_API_KEY` set, agents call Claude (`claude-sonnet-5-5` by default; set `LLM_MODEL` to change it). Here the model writes a plain-language summary of each session's plan for the household. What stays deterministic, so results are auditable and replayable: every figure and recommendation (budget, debt, savings and goal agents compute them); the app checks that every dollar amount in the summary appears in the plan.
-
-Without a key, each model call is replaced by deterministic text built from the same retrieved context, and tokens are estimated from the exact prompt. Every run with a key ends with a line like `llm: claude-sonnet-5-5 · 96 model calls · 0 fallbacks`. Any call that failed is counted as a fallback and its error is shown, never hidden. Extended thinking is off for these short, structured turns (`LLM_THINKING=1` turns it on).
-
 ## How it's built
 
 ```
@@ -95,6 +105,12 @@ scripts/       screenshots.py: runs the dashboard and captures docs/screenshots/
 ```
 
 Offline runs use `mekokit`'s local stand-in, which implements Meko's tool names and the response shapes verified on hosted Meko. Live runs use the same code against `https://mcp.mekodata.ai/mcp` (logs in [docs/live](docs/live)).
+
+## Models
+
+With `ANTHROPIC_API_KEY` set, agents call Claude (`claude-sonnet-5-5` by default; set `LLM_MODEL` to change it). Here the model writes a plain-language summary of each session's plan for the household. What stays deterministic, so results are auditable and replayable: every figure and recommendation (budget, debt, savings and goal agents compute them); the app checks that every dollar amount in the summary appears in the plan.
+
+Without a key, each model call is replaced by deterministic text built from the same retrieved context, and tokens are estimated from the exact prompt. Every run with a key ends with a line like `llm: claude-sonnet-5-5 · 96 model calls · 0 fallbacks`. Any call that failed is counted as a fallback and its error is shown, never hidden. Extended thinking is off for these short, structured turns (`LLM_THINKING=1` turns it on).
 
 ## What running on hosted Meko taught us
 
