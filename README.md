@@ -2,6 +2,8 @@
 
 **Theme 5 · Financial planning.** A synthetic household meets the planner four times over six months. Budget, debt, savings and goals agents share one picture kept in Meko memory (`ledgerline-household`). The knowledge base holds the planning rules, the household budget and a synthetic bank statement the household shares at each session. Every session is also stored as a Meko conversation (`ledgerline-conversations`) in the household's own words. Each session's plan is an artifact. *For education and demonstration only. Not financial advice. Synthetic data only.*
 
+**Key tools:** **ofxparse** (imports bank statement files) · **numpy-financial** (loan payoff maths) · **Meko Postgres branches** (each what-if gets its own copy of the ledger; branch creation tested on hosted Meko).
+
 ## Contents
 
 1. [Overview](#overview)
