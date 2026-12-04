@@ -7,17 +7,19 @@
 ## Contents
 
 1. [Overview](#overview)
-2. [Results](#results-offline-local-meko-stand-in)
-3. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
-4. [Demo video](#demo-video)
-5. [Run](#run)
-6. [Setup](#setup)
-7. [Bank files and loan maths](#bank-files-and-loan-maths)
-8. [How it's built](#how-its-built)
-9. [Models](#models)
-10. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
-11. [Meko plan limits](#meko-plan-limits)
-12. [Notes](#notes)
+2. [Architecture](#architecture)
+3. [Results](#results-offline-local-meko-stand-in)
+4. [Retrieval quality and Meko self-learning](#retrieval-quality-and-meko-self-learning)
+5. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
+6. [Demo video](#demo-video)
+7. [Run](#run)
+8. [Setup](#setup)
+9. [Bank files and loan maths](#bank-files-and-loan-maths)
+10. [How it's built](#how-its-built)
+11. [Models](#models)
+12. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
+13. [Meko plan limits](#meko-plan-limits)
+14. [Notes](#notes)
 
 ## Overview
 
@@ -36,6 +38,24 @@
 
 **What-if engine.** Five scenarios re-run the same agents on a copy of the remembered profile: house a year earlier, an $80,000 down payment, Ingrid between jobs for 6 months (savings cover the shortfall for 5 months), lifestyle cut 15%, daycare at $1,800. The two that change money flows (lifestyle cut, job loss) run on a zero-copy fork of the ledger (`amp_branch_create`). The agents change the fork with SQL, re-plan from it, and delete the branch, so the household's real ledger is never touched (tested). Run them all with the "What-if scenarios" step, or one at a time from a session's buttons; each is its own trace.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  OFX[Bank statements<br/>OFX via ofxparse] --> IMP[Intake agent]
+  IMP --> LED[(Ledger<br/>Meko Postgres / SQLite)]
+  IMP -->|facts, goals| HH[(ledgerline-household<br/>memories + planning rules KB)]
+  P[Planner, session N] -->|recall| HH
+  P -->|recall earlier sessions| CV[(ledgerline-conversations)]
+  P --> SUM[Plain-language summary<br/>Claude, amounts checked]
+  P --> WI[What-if scenarios]
+  WI -->|fork| BR[Postgres branch per what-if<br/>Meko AMP]
+  BR -->|delete after| LED
+  SL[Meko self-learning] -.->|weak searches → context notes| HH & CV
+```
+
+Solid arrows are what agents read and write in Meko; dotted ones are traces and the self-learning loop.
+
 ## Results (offline, local Meko stand-in)
 
 | | S1 | S2 | S3 | S4 |
@@ -52,6 +72,34 @@ An earlier version (no statements, conversations or scenario engine) was verifie
 Offline, the AMP database and branches come from the local stand-in, which uses one SQLite file per branch and enforces the Free tier's 0.5 vCPU cap. On hosted Meko, set `MEKO_AMP=1`, `MEKO_AMP_CPU=250m` (main plus one fork fit in 0.5 vCPU) and `MEKO_AMP_CIDRS=<your public IP>/32`. The control plane is verified on hosted Meko (Standard tier, Dec 1, 2026, [log](docs/live/amp-probe.log)): cluster with a 250m writer in 24 s, two what-if forks at 2 s each, fork endpoints in 16 s, cleanup in 8 s per fork. The response shapes are now read exactly as hosted Meko returns them, and the stand-in returns the same shapes. Our build machine cannot open database connections, so the SQL itself has not run on hosted AMP yet: `bash scripts/amp_live.sh` runs the whole thing from your machine, with the endpoint open only to your IP.
 
 Every recommendation lists the memory ids and the planning rule behind it; the plan diff is in each session's trace and artifact.
+
+## Retrieval quality and Meko self-learning
+
+Every repo ships `mekokit/learning.py`, which uses Meko's self-learning tools on the hosted service. It runs in five steps:
+
+1. `selflearning_query_log` lists the agents' searches that Meko rated low or mid.
+2. For each one, Claude checks whether any stored memory or knowledge document answers it.
+3. If one does, the loop adds a `CONTEXT NOTE` memory that pairs the question with that answer word for word.
+4. `selflearning_verify` asks Meko to replay the original search and say whether its score went up.
+5. Eight held-out probes (`ledgerline/probes.py`) score retrieval before and after, with hit@1, hit@3 and MRR. If those probes get worse, the loop deletes its own notes.
+
+Run on hosted Meko, 2026-12-04 ([json](docs/live/selflearning-cloud-2026-12-04.json)):
+
+| Probes (held out) | hit@1 | hit@3 | MRR |
+|---|---:|---:|---:|
+| Before · as agents ask today | 62% | 100% | 0.81 |
+| Before · as a plain question | 50% | 100% | 0.75 |
+| After loop · as agents ask today | 62% | 100% | 0.81 |
+| After loop · as a plain question | 50% | 100% | 0.75 |
+
+| Datapack (Meko's replay of real agent searches) | Weak searches | Note added | Score up | Mean score gain | Band up | Reached high |
+|---|---:|---:|---:|---:|---:|---:|
+| ledgerline-conversations | 2 | 1 | 1 | +0.06 | 0 | 0 |
+| ledgerline-household | 0 | 0 | 0 | – | 0 | 0 |
+
+Only 2 weak searches were logged. One got a note, and its score went up slightly. The held-out probes did not change.
+
+Run it yourself: `MEKO_MODE=cloud python -m mekokit.learning ledgerline`. Use `--seed` for the local stand-in.
 
 ## Live with Claude on hosted Meko
 

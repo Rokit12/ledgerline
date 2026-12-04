@@ -1,0 +1,313 @@
+{
+ "rolled_back": {},
+ "app": "ledgerline",
+ "meko": "cloud",
+ "model": "claude-sonnet-5-5",
+ "date": "2026-12-04",
+ "probes_before": {
+  "summary": {
+   "keywords": {
+    "n": 8,
+    "hit@1": 0.625,
+    "hit@3": 1.0,
+    "mrr": 0.812
+   },
+   "question": {
+    "n": 8,
+    "hit@1": 0.5,
+    "hit@3": 1.0,
+    "mrr": 0.75
+   }
+  },
+  "probes": {
+   "keywords": [
+    {
+     "q": "emergency fund months target",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [house_monthly] House: $60,000 by 2031-01 needs $1,429/month; $562 is available after the safety items above, w"
+    },
+    {
+     "q": "employer match retirement",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [capture_match] Raise Sam's 401(k) to 4% to capture the full match (+$290/month free money). {capture_match=290"
+    },
+    {
+     "q": "debt order avalanche interest",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [avalanche_debt_car] Avalanche: put $562/month extra on the car debt (6.4% APR, $14,200); paid off in 17 months"
+    },
+    {
+     "q": "goal savings down payment monthly",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "FACT [cash_savings] Savings are $16,800 and the card is paid off. {cash_savings=16800} (previously 11300)"
+    },
+    {
+     "q": "new child baby budget childcare",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "FACT [childcare_monthly] Daycare near us is about $1,400 a month from November. {childcare_monthly=1400}"
+    },
+    {
+     "q": "goal savings cash short-term bonds",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "FACT [cash_savings] Savings are $16,800 and the card is paid off. {cash_savings=16800} (previously 11300)"
+    },
+    {
+     "q": "term life insurance new child",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "LIFE EVENT [baby] Big news: we're expecting a baby in September! {baby=2027-09}"
+    },
+    {
+     "q": "debt under 5% APR early",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "DECISION [avalanche_debt_card] Avalanche: put $262/month extra on the card debt (22.0% APR, $1,200); paid off in 5 month"
+    }
+   ],
+   "question": [
+    {
+     "q": "How many months of expenses should our emergency fund cover?",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [emergency_fund] Emergency fund target 6 months = $34,200; you have $16,800. Add $750/month. {emergency_fund=75"
+    },
+    {
+     "q": "Should we get the full employer match before paying extra on debt?",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [capture_match] Raise Sam's 401(k) to 4% to capture the full match (+$290/month free money). {capture_match=290"
+    },
+    {
+     "q": "Which debt should extra cash go to first?",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [avalanche_debt_card] Avalanche: put $262/month extra on the card debt (22.0% APR, $1,200); paid off in 5 month"
+    },
+    {
+     "q": "How much should we save each month for a house down payment?",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "GOAL [house] We want a $60,000 house down payment by January 2031. {house=60000@2031-01}"
+    },
+    {
+     "q": "What should we change in our plan when a baby arrives?",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "LIFE EVENT [baby] Big news: we're expecting a baby in September! {baby=2027-09}"
+    },
+    {
+     "q": "Where should money we need within five years be kept?",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "DECISION [emergency_fund] Emergency fund target 6 months = $34,200; you have $16,800. Add $750/month. {emergency_fund=75"
+    },
+    {
+     "q": "How much term life insurance do we need with a child?",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "FACT [childcare_monthly] Daycare near us is about $1,400 a month from November. {childcare_monthly=1400}"
+    },
+    {
+     "q": "Should we pay off a loan under 5% APR early?",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "DECISION [avalanche_debt_card] Avalanche: put $262/month extra on the card debt (22.0% APR, $1,200); paid off in 5 month"
+    }
+   ]
+  }
+ },
+ "probes_after": {
+  "summary": {
+   "keywords": {
+    "n": 8,
+    "hit@1": 0.625,
+    "hit@3": 1.0,
+    "mrr": 0.812
+   },
+   "question": {
+    "n": 8,
+    "hit@1": 0.5,
+    "hit@3": 1.0,
+    "mrr": 0.75
+   }
+  },
+  "probes": {
+   "keywords": [
+    {
+     "q": "emergency fund months target",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [house_monthly] House: $60,000 by 2031-01 needs $1,429/month; $562 is available after the safety items above, w"
+    },
+    {
+     "q": "employer match retirement",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [capture_match] Raise Sam's 401(k) to 4% to capture the full match (+$290/month free money). {capture_match=290"
+    },
+    {
+     "q": "debt order avalanche interest",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [avalanche_debt_car] Avalanche: put $562/month extra on the car debt (6.4% APR, $14,200); paid off in 17 months"
+    },
+    {
+     "q": "goal savings down payment monthly",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "FACT [cash_savings] Savings are $16,800 and the card is paid off. {cash_savings=16800} (previously 11300)"
+    },
+    {
+     "q": "new child baby budget childcare",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "FACT [childcare_monthly] Daycare near us is about $1,400 a month from November. {childcare_monthly=1400}"
+    },
+    {
+     "q": "goal savings cash short-term bonds",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "FACT [cash_savings] Savings are $16,800 and the card is paid off. {cash_savings=16800} (previously 11300)"
+    },
+    {
+     "q": "term life insurance new child",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "LIFE EVENT [baby] Big news: we're expecting a baby in September! {baby=2027-09}"
+    },
+    {
+     "q": "debt under 5% APR early",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "DECISION [avalanche_debt_card] Avalanche: put $262/month extra on the card debt (22.0% APR, $1,200); paid off in 5 month"
+    }
+   ],
+   "question": [
+    {
+     "q": "How many months of expenses should our emergency fund cover?",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [emergency_fund] Emergency fund target 6 months = $34,200; you have $16,800. Add $750/month. {emergency_fund=75"
+    },
+    {
+     "q": "Should we get the full employer match before paying extra on debt?",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [capture_match] Raise Sam's 401(k) to 4% to capture the full match (+$290/month free money). {capture_match=290"
+    },
+    {
+     "q": "Which debt should extra cash go to first?",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "DECISION [avalanche_debt_card] Avalanche: put $262/month extra on the card debt (22.0% APR, $1,200); paid off in 5 month"
+    },
+    {
+     "q": "How much should we save each month for a house down payment?",
+     "dp": "ledgerline-household",
+     "rank": 1,
+     "top": "GOAL [house] We want a $60,000 house down payment by January 2031. {house=60000@2031-01}"
+    },
+    {
+     "q": "What should we change in our plan when a baby arrives?",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "LIFE EVENT [baby] Big news: we're expecting a baby in September! {baby=2027-09}"
+    },
+    {
+     "q": "Where should money we need within five years be kept?",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "DECISION [emergency_fund] Emergency fund target 6 months = $34,200; you have $16,800. Add $750/month. {emergency_fund=75"
+    },
+    {
+     "q": "How much term life insurance do we need with a child?",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "FACT [childcare_monthly] Daycare near us is about $1,400 a month from November. {childcare_monthly=1400}"
+    },
+    {
+     "q": "Should we pay off a loan under 5% APR early?",
+     "dp": "ledgerline-household",
+     "rank": 2,
+     "top": "DECISION [avalanche_debt_card] Avalanche: put $262/month extra on the card debt (22.0% APR, $1,200); paid off in 5 month"
+    }
+   ]
+  }
+ },
+ "loops": [
+  {
+   "datapack": "ledgerline-conversations",
+   "fixes": [
+    {
+     "query": "house down payment",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "house down payment goal timing worries baby job",
+     "question": "Is it feasible to move the house down payment goal up from January 2031 to January 2030, given the user's concerns about a new baby and job changes?",
+     "before": "mid",
+     "after": "mid",
+     "before_score": 0.5658,
+     "after_score": 0.6284,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "1b32098c-472f-4582-b096-3def5db535d7"
+     }
+    }
+   ],
+   "tried": 2,
+   "noted": 1,
+   "score_up": 1,
+   "mean_lift": 0.063,
+   "band_up": 0,
+   "fixed": 0
+  },
+  {
+   "datapack": "ledgerline-household",
+   "fixes": [],
+   "tried": 0,
+   "noted": 0,
+   "score_up": 0,
+   "mean_lift": null,
+   "band_up": 0,
+   "fixed": 0
+  }
+ ],
+ "quality_before": {
+  "ledgerline-conversations": {
+   "pct": 0,
+   "potential_pct": 100,
+   "searches": 7,
+   "high": 0
+  },
+  "ledgerline-household": {
+   "pct": null,
+   "potential_pct": null,
+   "searches": 0,
+   "high": 0
+  }
+ },
+ "quality_after": {
+  "ledgerline-conversations": {
+   "pct": 0,
+   "potential_pct": 100,
+   "searches": 7,
+   "high": 0
+  },
+  "ledgerline-household": {
+   "pct": 0,
+   "potential_pct": 100,
+   "searches": 29,
+   "high": 0
+  }
+ }
+}
