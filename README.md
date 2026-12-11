@@ -4,6 +4,8 @@
 
 **Key tools:** **ofxparse** (imports bank statement files) · **numpy-financial** (loan payoff maths) · **Meko Postgres branches** (each what-if gets its own copy of the ledger; branch creation tested on hosted Meko).
 
+**Live demo:** [rokit12.github.io/ledgerline/](https://rokit12.github.io/ledgerline/). It's a recorded run on hosted Meko with Claude: click the numbered steps to replay what the agents did, and open any item to see its Meko decision trace. To run it live, follow [Setup](#setup).
+
 ## Contents
 
 1. [Overview](#overview)
@@ -122,6 +124,12 @@ Session 1 (memory panel fills) → session 2 (zero questions; "recalled 15") →
 ## Run
 ```bash
 uvicorn ledgerline.server:app --port 8005     # or: python -m ledgerline.headless
+```
+
+To record a run as a static demo page (this is how the live demo was made):
+
+```bash
+MEKO_MODE=cloud python -m mekokit.snapshot ledgerline rules session1 session2 session3 session4 baseline --out demo-site
 ```
 
 ## Setup
