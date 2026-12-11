@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "slug": "ledgerline",
+  "name": "Ledgerline",
+  "theme": "Theme 5 \u00b7 Financial planning",
+  "tagline": "good advice depends on knowing your whole story, and remembering it",
+  "steps": [
+   {
+    "id": "rules",
+    "label": "Load planning rules",
+    "sub": "knowledge base"
+   },
+   {
+    "id": "session1",
+    "label": "Session 1",
+    "sub": "First meeting"
+   },
+   {
+    "id": "session2",
+    "label": "Session 2",
+    "sub": "Check-in"
+   },
+   {
+    "id": "session3",
+    "label": "Session 3",
+    "sub": "Life event: baby on the way"
+   },
+   {
+    "id": "session4",
+    "label": "Session 4",
+    "sub": "New job + what-if"
+   },
+   {
+    "id": "whatif",
+    "label": "What-if scenarios",
+    "sub": "5 scenarios on the latest plan"
+   },
+   {
+    "id": "baseline",
+    "label": "Same sessions, no memory",
+    "sub": "planner forgets",
+    "primary": false
+   }
+  ],
+  "metric_columns": [
+   "Session 1",
+   "Session 2",
+   "Session 3",
+   "Session 4"
+  ],
+  "llm": "claude-sonnet-5-5",
+  "feed_title": "Sessions & recommendations"
+ },
+ "steps": [
+  "rules",
+  "session1",
+  "session2",
+  "session3",
+  "session4",
+  "baseline"
+ ],
+ "frames": 7,
+ "log": [
+  {
+   "step": "rules",
+   "seconds": 0.2,
+   "result": {
+    "added_docs": 0,
+    "already_present": 2
+   }
+  },
+  {
+   "step": "session1",
+   "seconds": 32.3,
+   "result": {
+    "asked": 0,
+    "recalled": 0,
+    "recommendations": 6
+   }
+  },
+  {
+   "step": "session2",
+   "seconds": 27.5,
+   "result": {
+    "asked": 0,
+    "recalled": 15,
+    "recommendations": 6
+   }
+  },
+  {
+   "step": "session3",
+   "seconds": 33.5,
+   "result": {
+    "asked": 0,
+    "recalled": 15,
+    "recommendations": 7
+   }
+  },
+  {
+   "step": "session4",
+   "seconds": 38.0,
+   "result": {
+    "asked": 0,
+    "recalled": 17,
+    "recommendations": 6
+   }
+  },
+  {
+   "step": "baseline",
+   "seconds": 28.0,
+   "result": null
+  }
+ ],
+ "repo": "https://github.com/Rokit12/ledgerline",
+ "recorded": "2026-12-11",
+ "meko_mode": "cloud",
+ "llm": "claude-sonnet-5-5"
+}
